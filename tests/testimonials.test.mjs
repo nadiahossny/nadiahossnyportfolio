@@ -25,7 +25,7 @@ test('four original endorsements retain distinct sources and the confirmed CTO a
   assert.match(testimonials[3].quote, /during her training course at NTI/);
 });
 
-test('carousel exposes four named selectors, one active quote, and a pause control', async () => {
+test('carousel exposes four named selectors, two active quotes including client quote, and a pause control', async () => {
   const source = await readFile(new URL('../src/components/Testimonials.tsx', import.meta.url), 'utf8');
   const compiled = ts.transpileModule(source, { compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.ESNext } }).outputText
     .replace(/from 'react';/, `from ${JSON.stringify(import.meta.resolve('react'))};`)
@@ -38,7 +38,7 @@ test('carousel exposes four named selectors, one active quote, and a pause contr
   const { default: Testimonials } = await import(moduleUrl(compiled));
   const markup = renderToStaticMarkup(createElement(Testimonials));
   assert.equal((markup.match(/aria-label="Go to testimonial /g) ?? []).length, 4);
-  assert.equal((markup.match(/aria-hidden="false"/g) ?? []).length, 1);
+  assert.equal((markup.match(/aria-hidden="false"/g) ?? []).length, 2);
   assert.match(markup, /aria-label="Pause testimonials"/);
   assert.match(markup, /aria-current="true"/);
   assert.match(markup, /lang="en" dir="ltr"/);

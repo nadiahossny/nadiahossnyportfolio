@@ -44,11 +44,14 @@ export default function Footer() {
           <Link to="/work" className="hover:text-cta transition-colors">
             {nav.work}
           </Link>
-          <Link to="/services" className="hover:text-cta transition-colors">
-            {t('Services', 'الخدمات')}
+          <Link to="/tinker" className="hover:text-cta transition-colors">
+            {t('Tinker', 'تجارب')}
           </Link>
           <Link to="/about" className="hover:text-cta transition-colors">
             {nav.about}
+          </Link>
+          <Link to="/services" className="hover:text-cta transition-colors">
+            {t('Services', 'الخدمات')}
           </Link>
           <Link to="/visuals" className="hover:text-cta transition-colors">
             {nav.services}
@@ -66,10 +69,10 @@ export default function Footer() {
         {/* Direct Social Links */}
         <div className="footer-social flex items-center justify-center gap-3">
           <a
-            href="mailto:nadiahossny426@gmail.com"
+            href="mailto:nadiahossny.design@gmail.com"
             className="w-10 h-10 rounded-full bg-white border border-headline/15 text-headline hover:text-cta hover:border-cta flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta"
             aria-label="Email Nadia"
-            title="nadiahossny426@gmail.com"
+            title="nadiahossny.design@gmail.com"
           >
             <Mail className="w-4 h-4" />
           </a>

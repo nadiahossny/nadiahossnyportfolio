@@ -144,10 +144,11 @@ export const Services: React.FC = () => {
         </button>
         <h3>{collection.title}</h3>
         <p>{collection.whatItIs}</p>
+        {collection.contribution && <p className="text-base text-bodytext/80">{collection.contribution}</p>}
         <button type="button" className="text-link" onClick={event => openCollectionModal(collection.id, 0, event.currentTarget)} aria-label={t('View collection: ', 'شاهد المجموعة: ') + collection.title}>{t('View collection', 'شاهد المجموعة')}<ArrowRight size={16} aria-hidden="true" className={isRTL ? 'rotate-180' : ''} /></button>
       </article></SectionReveal>)}</div>
       </section>
-      <section className="visual-contact" aria-labelledby="visual-contact-title"><div className="portfolio-container"><div><h2 id="visual-contact-title">{ctaUI.ctaTitle}</h2><p>{ctaUI.ctaSub}</p></div><div className="visual-contact-actions action-row"><Link to={visualInquiryHref} className="button-primary">{ctaUI.ctaButton}</Link><a href="mailto:nadiahossny426@gmail.com" className="button-secondary"><Mail size={16} aria-hidden="true"/>{t('Email me', 'راسلني')}</a></div><div className="visual-contact-socials"><a href="https://wa.me/201556643463" target="_blank" rel="noopener noreferrer" className="text-link"><FaWhatsapp aria-hidden="true"/>{t('WhatsApp', 'واتساب')}</a><a href="https://linkedin.com/in/nadiahossny" target="_blank" rel="noopener noreferrer" className="text-link"><FaLinkedin aria-hidden="true"/>LinkedIn</a></div></div></section>
+      <section className="visual-contact" aria-labelledby="visual-contact-title"><div className="portfolio-container"><div><h2 id="visual-contact-title">{ctaUI.ctaTitle}</h2><p>{ctaUI.ctaSub}</p></div><div className="visual-contact-actions action-row"><Link to={visualInquiryHref} className="button-primary">{ctaUI.ctaButton}</Link><a href="mailto:nadiahossny.design@gmail.com" className="button-secondary"><Mail size={16} aria-hidden="true"/>{t('Email me', 'راسلني')}</a></div><div className="visual-contact-socials"><a href="https://wa.me/201556643463" target="_blank" rel="noopener noreferrer" className="text-link"><FaWhatsapp aria-hidden="true"/>{t('WhatsApp', 'واتساب')}</a><a href="https://linkedin.com/in/nadiahossny" target="_blank" rel="noopener noreferrer" className="text-link"><FaLinkedin aria-hidden="true"/>LinkedIn</a></div></div></section>
     </div>
       {selectedProject && (
         <div

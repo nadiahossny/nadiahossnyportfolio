@@ -15,7 +15,7 @@ export const serviceOffers = [
   },
   {
     id: 'brand-presence', number: '02',
-    title: 'Digital brand presence', titleAr: 'الحضور البصري الرقمي',
+    title: 'Social media design', titleAr: 'تصميم منصات التواصل الاجتماعي',
     audience: 'For businesses that want their website and social channels to feel connected.',
     audienceAr: 'للأنشطة التجارية التي تريد هوية بصرية متناسقة بين الموقع وقنوات التواصل.',
     summary: 'A reusable visual system for social content that feels like part of your website.',
@@ -29,11 +29,8 @@ export const serviceOffers = [
 ] as const;
 
 export const serviceProcess = [
-  ['Discovery call', 'مكالمة لفهم المشروع', 'We discuss the problem, audience, and scope.', 'نناقش المشكلة والجمهور ونطاق العمل.'],
-  ['Proposal', 'العرض', 'Deliverables, price, and timeline are agreed together.', 'نتفق على المخرجات والسعر والجدول الزمني.'],
-  ['50% deposit', 'دفعة مقدمة ٥٠٪', 'The agreed deposit starts the project.', 'تبدأ خطوات المشروع بعد الدفعة المتفق عليها.'],
-  ['Design', 'التصميم', 'Structure, flows, and interfaces take shape.', 'نحدد الهيكل والمسارات ونصمم الواجهات.'],
-  ['Build or design delivery', 'التنفيذ أو تسليم التصميم', 'Prototypes, developer handoff, or full implementation connect design with delivery.', 'نربط التصميم بالتسليم عبر النماذج التفاعلية، أو تسليم التصميم للمطورين، أو التنفيذ الكامل.'],
-  ['One revision round', 'جولة تعديلات واحدة', 'We refine the agreed deliverables together.', 'نراجع المخرجات المتفق عليها ونحسنها.'],
-  ['Final delivery', 'التسليم النهائي', 'Receive the agreed files and handoff guidance.', 'تستلم الملفات المتفق عليها وإرشادات التسليم.'],
+  ['Discovery call', 'مكالمة أولية', 'We talk through what you need, who it is for, and your timeline.', 'نناقش ما تحتاجه، والجمهور المستهدف، والجدول الزمني.'],
+  ['Proposal', 'العرض', 'Scope, deliverables, price, and timeline are agreed together.', 'نتفق على نطاق العمل والمخرجات والسعر والجدول الزمني.'],
+  ['50% deposit', 'دفعة مقدمة ٥٠٪', 'The agreed deposit reserves your slot and starts the project.', 'الدفعة المتفق عليها تحجز الموعد وتبدأ المشروع.'],
+  ['Design & delivery', 'التصميم والتسليم', 'Interfaces or templates, one revision round, and final handoff files.', 'تصميم الواجهات أو القوالب، وجولة تعديلات واحدة، وتسليم الملفات النهائية.'],
 ] as const;

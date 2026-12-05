@@ -23,7 +23,7 @@
   background: transparent;
   backdrop-filter: none;
 }
-.site-header.site-header.is-scrolled { background: #fffffff0; border-bottom-color: var(--portfolio-rule); backdrop-filter: blur(12px); }
+.site-header.site-header.is-scrolled { background: #fffffff7; border-bottom-color: var(--portfolio-rule); backdrop-filter: blur(12px); }
 .site-header > div { min-height: 80px; height: auto; padding-block: 8px; padding-inline: 24px; }
 .site-header nav { text-transform: none; letter-spacing: 0; font-size: 1rem; gap: clamp(12px, 1.6vw, 24px); }
 .site-header nav a[aria-current='page'] { color: var(--portfolio-navy); }
@@ -81,7 +81,7 @@
   background: white;
   margin-bottom: 24px;
 }
-.project-preview > .project-image > img { object-fit: contain; border-radius: 8px; }
+.project-preview > .project-image > img { object-fit: var(--thumb-fit, contain); object-position: var(--thumb-pos, center); border-radius: 8px; transform: scale(var(--thumb-scale, 1)); }
 .project-preview > h3 { padding-inline: 0; font-size: 1.375rem; font-weight: 700; }
 .project-preview > h3 a { min-height: 44px; }
 .project-preview > p { padding-inline: 0; font-size: 1rem; margin-block: 8px 16px; }
@@ -128,10 +128,10 @@
 .home-personal .home-visual-frame { padding: 24px; border-radius: 28px; margin-bottom: 20px; }
 .home-personal .visual-preview-grid > a > span:not(.home-visual-frame), .home-personal .visual-preview-grid h3 { padding-inline: 0; }
 
-.testimonial-section.original-testimonials { padding-block: 96px; background: var(--portfolio-surface); }
-.original-testimonials > div { max-width: 960px; padding: 48px 32px; border: 0; border-radius: 0; box-shadow: none; background: white; }
+.testimonial-section.original-testimonials { padding-block: 72px; background: var(--portfolio-surface); }
+.original-testimonials > div { max-width: 1120px; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
 .original-testimonials header .eyebrow { border: 0; padding: 0; background: transparent; }
-.original-testimonials .testimonial-slide blockquote { font-size: clamp(1.25rem, 2.3vw, 1.75rem); line-height: 1.65; }
+.original-testimonials .testimonial-slide blockquote { font-size: clamp(1rem, 1.5vw, 1.125rem); line-height: 1.7; }
 .home-page .home-contact { padding-block: 96px; background: var(--portfolio-navy); border: 0; color: white; }
 .home-page .home-contact h2 { color: white; font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 600; line-height: 1.15; }
 .home-page .home-contact > p { color: white; margin-block: 24px 36px; }
@@ -153,7 +153,7 @@ html[dir='rtl'] .home-personal h2, html[dir='rtl'] .home-page .approach-section 
 @media (hover: hover) and (pointer: fine) {
   .project-preview:hover, .home-personal .visual-preview-grid > a:hover, .curated-visual-project:hover { box-shadow: var(--portfolio-card-shadow); transform: none; }
   .project-preview > .project-image:hover { border-color: var(--portfolio-navy); }
-  .project-preview:hover > .project-image img,
+  .project-preview:hover > .project-image img { transform: scale(calc(var(--thumb-scale, 1) * 1.03)); }
   .home-personal .visual-preview-grid > a:hover .home-visual-frame > img,
   .visuals-page .curated-visual-project .collection-cover:hover .collection-front > img { transform: scale(1.02); }
   .home-personal .visual-preview-grid > a:hover .text-link svg.lucide-arrow-right { transform: translateX(3px); }
@@ -189,8 +189,9 @@ html[dir='rtl'] .home-personal h2, html[dir='rtl'] .home-page .approach-section 
   .home-service-grid article { padding: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .project-preview:hover, .project-preview:hover > .project-image > img,
+  .project-preview:hover,
   .home-personal .personal-intro > img:hover, .about-page .personal-intro > img:hover { transform: none; }
+  .project-preview > .project-image > img, .project-preview:hover > .project-image > img { transform: scale(var(--thumb-scale, 1)); }
 }
 
 /* Shared clarity system: section backgrounds carry grouping, cards carry content. */
@@ -367,7 +368,7 @@ html[dir='rtl'] .case-meta-card .case-contribution-label {
 .inner-page { padding-bottom: 96px; }
 
 .testimonial-section.original-testimonials > div { padding: 0; background: transparent; border: 0; box-shadow: none; }
-.original-testimonials .testimonial-slide figcaption { display: block; line-height: 1.65; }
+.original-testimonials .testimonial-slide figcaption { display: grid; justify-items: start; gap: 4px; line-height: 1.55; }
 .original-testimonials .testimonial-slide figcaption span { text-transform: none; letter-spacing: 0; }
 .testimonial-playback svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; flex-shrink: 0; }
 .testimonial-dots button span { background: #52657c55; }

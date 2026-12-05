@@ -110,7 +110,7 @@ function CaseStudyContent({ id }: { id: string | undefined }) {
     problem: ['The problem', 'المشكلة'], research: ['Research & evidence', 'البحث والأدلة'],
     persona: ['Design persona', 'شخصية تصميمية'], flow: ['User flow', 'مسار المستخدم'],
     decisions: ['Key decisions', 'القرارات الأساسية'], experience: ['Final experience', 'التجربة النهائية'],
-    evaluation: ['Evaluation & status', 'التقييم والحالة'], reflection: ['Reflection & next step', 'ما تعلمته والخطوة التالية'],
+    evaluation: ['Evaluation & status', 'التقييم والحالة'], reflection: ['What I’d test next', 'ما سأختبره تالياً'],
   };
   const renderSection = (kind: CaseSectionKind) => {
     switch (kind) {

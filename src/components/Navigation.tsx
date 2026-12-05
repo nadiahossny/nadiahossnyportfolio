@@ -26,10 +26,16 @@ export default function Navigation() {
 
   const navLinks = [
     { label: t('Work', 'الأعمال'), to: '/work' },
-    { label: t('Services', 'الخدمات'), to: '/services' },
+    { label: t('Tinker', 'تجارب'), to: '/tinker' },
     { label: t('About', 'عني'), to: '/about' },
-    { label: t('Visuals', 'أعمال بصرية'), to: '/visuals' },
+    { label: t('Services', 'الخدمات'), to: '/services' },
   ];
+
+  const isNavActive = (to: string) =>
+    location.pathname === to ||
+    (to === '/services' && location.pathname === '/work-with-me') ||
+    (to === '/work' && location.pathname.startsWith('/work/')) ||
+    (to === '/tinker' && (location.pathname === '/creative-corner' || location.pathname === '/visuals' || location.pathname === '/graphic-design'));
 
   return (
     <header
@@ -60,9 +66,7 @@ export default function Navigation() {
           className="hidden lg:flex items-center gap-6 text-base uppercase tracking-widest text-headline font-bold"
         >
           {navLinks.map((link) => {
-            const isActive =
-              location.pathname === link.to || (link.to === '/services' && location.pathname === '/work-with-me') ||
-              (link.to === '/work' && location.pathname.startsWith('/work/'));
+            const isActive = isNavActive(link.to);
             return (
               <Link
                 key={link.to}
@@ -137,9 +141,7 @@ export default function Navigation() {
       {isOpen && (
         <div id="mobile-navigation" className="absolute top-full left-0 w-full bg-white border-b border-headline/10 lg:hidden py-6 px-6 flex flex-col gap-4 text-base uppercase tracking-widest text-headline font-bold z-40">
           {navLinks.map((link) => {
-            const isActive =
-              location.pathname === link.to || (link.to === '/services' && location.pathname === '/work-with-me') ||
-              (link.to === '/work' && location.pathname.startsWith('/work/'));
+            const isActive = isNavActive(link.to);
             return (
               <Link
                 key={link.to}

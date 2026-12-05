@@ -38,12 +38,12 @@ test('motion preserves immediate focus and reduced-motion rendering', async () =
   assert.match(css, /min-width: 640px\) and \(max-width: 1023px/);
 });
 
-test('hero avoids a repeated standalone role and Home keeps three intact visual previews', async () => {
+test('hero avoids a repeated standalone role and Home keeps three intact Tinker previews', async () => {
   const hero = await readFile(new URL('../src/components/CloudTheatreHero.tsx', import.meta.url), 'utf8');
   assert.doesNotMatch(hero, /className="hero-role"/);
-  assert.match(hero, /A product designer who builds\./);
+  assert.match(hero, /I design products, then build them\. On the side, I tinker\./);
   const home = await readFile(new URL('../src/pages/Home.tsx', import.meta.url), 'utf8');
-  assert.match(home, /visualCollections.slice\(0, 3\)/);
+  assert.match(home, /tinkerHighlights\.map/);
   assert.match(home, /className="home-visual-frame"/);
   const collections = await readFile(new URL('../src/data/visualCollections.ts', import.meta.url), 'utf8');
   assert.match(collections, /'social-campaign-design', 'educational-course-graphics', 'print-event-collateral'/);

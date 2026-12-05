@@ -4,12 +4,11 @@ A modern, responsive personal portfolio website showcasing projects, skills, and
 
 ## 🚀 Features
 
-- **Modern UI/UX**: Clean and professional design with smooth animations.
-- **Responsive Design**: Fully responsive layout that looks great on all devices (mobile, tablet, desktop).
-- **Dark/Light Mode**: Seamless theme switching.
-- **Multilingual Support**: Supports both English and Arabic.
-- **Project Showcase**: Detailed project cards with live demo and source code links.
-- **Contact Section**: Easy-to-use contact form for inquiries.
+- **Pages**: Home, Work (case studies), Tinker (experiments & Little Doors), About, Services, and Visuals (graphic design gallery).
+- **Responsive Design**: Reflows cleanly across mobile, tablet, and desktop viewports.
+- **Multilingual Support**: Supports both English (LTR) and Arabic (RTL).
+- **Project Showcase**: Case studies for product, UI/UX, and frontend work with inspectable galleries.
+- **Contact & Enquiry Form**: Direct email/WhatsApp links and an enquiry form on Services.
 
 ## 🛠️ Tech Stack
 
@@ -24,7 +23,7 @@ A modern, responsive personal portfolio website showcasing projects, skills, and
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/your-username/nadia-portfolio-v2.git
+   git clone https://github.com/nadiahossny/nadia-portfolio-v2.git
    cd nadia-portfolio-v2/nad-port
    ```
 

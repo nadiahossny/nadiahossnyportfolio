@@ -6,7 +6,8 @@ import { Mail, Copy, ArrowRight, ChevronDown, Check } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../data/translations';
 import { deliverInquiry, getInitialInquiryType, makeInquiryMailto } from '../lib/inquiry';
-import { serviceOffers } from '../data/serviceOffers';
+import { serviceOffers, serviceProcess } from '../data/serviceOffers';
+import { testimonials } from '../data/testimonials';
 
 export default function WorkWithMe() {
   const { language, t } = useLanguage();
@@ -106,14 +107,49 @@ export default function WorkWithMe() {
     try { await navigator.clipboard.writeText(contact.directEmailAddress); setCopied('copied'); }
     catch { setCopied('error'); }
   };
+  const clientQuote = testimonials.find(item => item.id === 'cmd-client') ?? testimonials[0];
   return <div className="portfolio-container inner-page enquiry-page">
-    <PageMeta title={t('Services · Nadia Hossny', 'الخدمات · نادية حسني')} description={t('Website and web app design, implementation, and digital brand presence. Explore the offers and discuss your project with Nadia Hossny.', 'تصميم المواقع وتطبيقات الويب والتنفيذ والحضور البصري الرقمي. تعرف على الخدمات وناقش مشروعك مع نادية حسني.')} />
-    <header className="section-heading services-intro"><h1>{t('Let’s make something useful.', 'لنصمم شيئاً مفيداً.')}</h1><p>{t('A thoughtful website. A connected visual presence. Two separately quoted offers, shaped around your business and the people you serve.', 'موقع مدروس وحضور بصري متناسق. خدمتان تُسعّران بشكل منفصل، وفق احتياجات عملك والأشخاص الذين تخدمهم.')}</p></header>
+    <PageMeta title={t('Services · Nadia Hossny', 'الخدمات · نادية حسني')} description={t('Website and web app design, implementation, and social media design. Explore the offers, process, and discuss your project with Nadia Hossny.', 'تصميم المواقع وتطبيقات الويب والتنفيذ وتصميم منصات التواصل الاجتماعي. تعرف على الخدمات وخطوات العمل وناقش مشروعك مع نادية حسني.')} />
+    <header className="section-heading services-intro"><h1>{t('Have a business or an idea that needs a home online? Tell me about it.', 'هل لديك مشروع أو فكرة تحتاج إلى بيت على الإنترنت؟ حدثني عنها.')}</h1><p>{t('Two clear offers—websites and social media design—with scope agreed before we start.', 'خدمتان واضحتان—المواقع وتصميم منصات التواصل—بنطاق عمل نتفق عليه قبل البدء.')}</p></header>
     <section aria-label={t('Service offers', 'الخدمات المتاحة')} className="service-offer-grid">{serviceOffers.map(offer => <article className="service-offer" key={offer.id}>
-      <h2>{t(offer.title, offer.titleAr)}</h2><p>{t(offer.summary, offer.summaryAr)}</p>
+      <h2>{t(offer.title, offer.titleAr)}</h2>
+      <p className="service-audience">{t(offer.audience, offer.audienceAr)}</p>
+      <p>{t(offer.summary, offer.summaryAr)}</p>
       <ul>{(language === 'ar' ? offer.includesAr : offer.includes).map(item => <li key={item}>{item}</li>)}</ul>
-      <Link to={offer.proofUrl} className="text-link">{offer.id === 'websites' ? t('See relevant work', 'شاهد أعمالاً ذات صلة') : t('Explore Visuals', 'استكشف الأعمال البصرية')}<ArrowRight size={16} aria-hidden="true" /></Link>
+      <p className="service-scope">{t(offer.scope, offer.scopeAr)}</p>
+      <div className="action-row">
+        <a
+          href="#inquiry-form"
+          className="text-link"
+          onClick={() => setForm(prev => ({ ...prev, type: offer.id === 'brand-presence' ? 3 : 0 }))}
+        >
+          {t('Inquire about this', 'استفسر عن هذه الخدمة')}<ArrowRight size={16} aria-hidden="true" />
+        </a>
+        <Link to={offer.proofUrl} className="text-link">{offer.id === 'websites' ? t('See relevant work', 'شاهد أعمالاً ذات صلة') : t('Explore Visuals', 'استكشف الأعمال البصرية')}<ArrowRight size={16} aria-hidden="true" /></Link>
+      </div>
     </article>)}</section>
+    <section className="case-section" aria-labelledby="services-process-title">
+      <div className="section-heading">
+        <h2 id="services-process-title">{t('How we work together', 'خطوات العمل معاً')}</h2>
+      </div>
+      <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {serviceProcess.map(([title, titleAr, desc, descAr], index) => (
+          <li key={title} className="rounded-3xl border border-[#dceafa] bg-[#f4f9ff]/60 p-6 flex flex-col gap-2">
+            <span className="text-sm font-bold tracking-wider text-cta">0{index + 1}</span>
+            <h3 className="text-lg font-heading font-bold text-headline">{t(title, titleAr)}</h3>
+            <p className="text-base text-bodytext leading-relaxed">{t(desc, descAr)}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section className="case-section" aria-label={t('Client feedback', 'رأي عميل')}>
+      <figure className="rounded-3xl border border-[#dceafa] bg-gradient-to-br from-[#f4f9ff] to-white p-7 md:p-9 max-w-3xl">
+        <blockquote lang="en" dir="ltr" className="text-lg leading-relaxed text-headline">“{clientQuote.quote}”</blockquote>
+        <figcaption className="mt-4 pt-4 border-t border-[#e1eefb] text-base text-bodytext">
+          <strong dir="auto" className="text-headline">{clientQuote.author}</strong> · <span>{t(clientQuote.role, clientQuote.roleAr)}</span>
+        </figcaption>
+      </figure>
+    </section>
     <section id="inquiry-form" tabIndex={-1} className="inquiry-section case-section"><div><h2>{t('Tell me what you have in mind', 'حدثني عن فكرتك')}</h2><p className="mt-4">{t('A few details about your team, project, and timeline are a good place to start.', 'ابدأ ببعض التفاصيل عن فريقك ومشروعك والوقت المتاح.')}</p><a className="text-link break-all" href={`mailto:${contact.directEmailAddress}`}><Mail size={16} aria-hidden="true" /><span dir="ltr">{contact.directEmailAddress}</span></a><div><button type="button" className="text-link" onClick={copyEmail}><Copy size={15} />{contact.copyEmail}</button><p className="text-base" role="status">{copied === 'copied' ? contact.copied : copied === 'error' ? t('Couldn’t copy. Select the email above or use the email link.', 'تعذر النسخ. حدد البريد أعلاه أو استخدم رابطه.') : ''}</p></div></div>
       <form onSubmit={handleSubmit} className="inquiry-form">
         <label htmlFor="inquiry-name">{contact.nameLabel}</label><input id="inquiry-name" name="name" autoComplete="name" required value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />

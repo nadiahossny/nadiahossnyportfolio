@@ -6,7 +6,7 @@ import ts from 'typescript';
 const source = await readFile(new URL('../src/lib/inquiry.ts', import.meta.url), 'utf8');
 const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } });
 const { deliverInquiry, makeInquiryMailto, getInitialInquiryType, visualInquiryHref } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`);
-const inquiry = { name: ' Example Person ', email: ' example@example.com ', type: 'Product design', message: ' A web & mobile project. ', recipient: 'nadiahossny426@gmail.com' };
+const inquiry = { name: ' Example Person ', email: ' example@example.com ', type: 'Product design', message: ' A web & mobile project. ', recipient: 'nadiahossny.design@gmail.com' };
 
 test('without a key, prepares a draft and never calls the provider', async () => {
   assert.equal(await deliverInquiry(inquiry, undefined, () => { throw new Error('Must not send'); }), 'draft');

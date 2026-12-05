@@ -29,6 +29,7 @@ export default function App() {
             <Route path="/services" element={<WorkWithMe />} />
             <Route path="/visuals" element={<Services />} />
             <Route path="/graphic-design" element={<Services />} />
+            <Route path="/tinker" element={<Playground />} />
             <Route path="/creative-corner" element={<Playground />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

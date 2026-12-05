@@ -129,10 +129,12 @@ test('APMS and Notes follow direct corrections in both languages', () => {
   assert.match(notes, /Firebase/);
   assert.doesNotMatch(notes, /SQLite|offline|دون إنترنت/);
 });
-test('background has seven sourced entries and six training records per language', () => {
+test('background merges student volunteer roles into three sourced entries and six training records per language', () => {
   for (const language of ['en', 'ar']) {
     const data = professionalBackground[language];
-    assert.equal(data.experienceList.length, 7);
+    assert.equal(data.experienceList.length, 3);
+    assert.equal(data.experienceList[0].period, language === 'en' ? 'February 2025 to present' : 'فبراير ٢٠٢٥ حتى الآن');
+    assert.ok(data.experienceList.some(item => /Student communities|المجتمعات الطلابية/.test(item.role)));
     assert.equal(data.certificationsList.length, 6);
     assert.match(data.educationList[0].details, /3\.76\/4\.0/);
     assert.doesNotMatch(JSON.stringify(data), /SAP|DemiCode|99%|150-Hour|2022|Present/);

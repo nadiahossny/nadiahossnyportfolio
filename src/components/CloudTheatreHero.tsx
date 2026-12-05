@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import clouds from '../assets/cloudy-bg.png';
 import avatar from '../assets/nadia_hero_avatar.jpg';
@@ -10,8 +9,8 @@ export default function CloudTheatreHero() {
     <img className="calm-hero-clouds" src={clouds} alt="" aria-hidden="true" />
     <div className="calm-hero-content">
       <h1 id="hero-title" className="calm-hero-greeting font-heading"><span>{t('Hi, I’m', 'أهلاً، أنا')}</span><img src={avatar} alt="" width="108" height="108" fetchPriority="high" /><span>{t('Nadia.', 'نادية.')}</span></h1>
-      <p className="calm-hero-brief">{t('A product designer who builds. I research the problem, design the interface, and build it in Flutter and React.', 'مصممة منتجات أصمم وأنفّذ. أبحث المشكلة، وأصمم الواجهة، وأنفّذها باستخدام Flutter وReact.')}</p>
-      <div className="calm-hero-actions"><a href="/#selected-work" className="button-primary">{t('View my work', 'شاهد أعمالي')}</a><Link to="/services" className="button-secondary">{t('Work with me', 'اعمل معي')}</Link></div>
+      <p className="calm-hero-brief">{t('I design products, then build them. On the side, I tinker.', 'أصمم المنتجات ثم أبنيها. وفي وقت فراغي، أجرب وأبتكر.')}</p>
+      <div className="calm-hero-actions"><a href="/#selected-work" className="button-primary">{t('View case studies', 'شاهد دراسات الحالة')}</a><a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="button-secondary">{t('Download CV', 'تحميل السيرة الذاتية')}</a></div>
     </div>
   </section>;
 }
